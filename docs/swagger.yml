@@ -1,0 +1,89 @@
+openapi: 3.0.0
+info:
+  title: Car Market API
+  version: 1.0.0
+  description: Bu loyihada foydalanuvchi ro‘yxatdan o‘tadi, mashina joylaydi va boshqaradi.
+
+servers:
+  - url: http://localhost:4001
+    description: Local server
+
+paths:
+  /api/auth/register:
+    post:
+      summary: Foydalanuvchini ro‘yxatdan o‘tkazish
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        201:
+          description: Foydalanuvchi muvaffaqiyatli ro‘yxatdan o‘tdi
+        400:
+          description: Xato so‘rov
+
+  /api/auth/login:
+    post:
+      summary: Foydalanuvchini tizimga kiritish
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        200:
+          description: Token qaytariladi
+        401:
+          description: Login yoki parol xato
+
+  /api/cars:
+    get:
+      summary: Barcha mashinalarni olish
+      tags: [Cars]
+      responses:
+        200:
+          description: Mashinalar ro‘yxati
+    post:
+      summary: Yangi mashina qo‘shish
+      tags: [Cars]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                model:
+                  type: string
+                price:
+                  type: number
+                year:
+                  type: integer
+      responses:
+        201:
+          description: Mashina qo‘shildi
+
+  /api/users:
+    get:
+      summary: Barcha foydalanuvchilarni olish
+      tags: [Users]
+      responses:
+        200:
+          description: Foydalanuvchilar ro‘yxati
